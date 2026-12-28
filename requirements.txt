@@ -1,0 +1,15 @@
+
+# core
+fastapi[standard]
+pydantic-settings #request and response
+
+# database
+sqlalchemy #orm
+alembic
+psycopg2[binary] #connection with database url
+
+# authentication
+pyjwt
+pwdlib[argon2]
+
+uvicorn[standard]

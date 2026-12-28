@@ -1,0 +1,17 @@
+
+services:
+  db_postgres:
+    container_name: db_postgres_ite
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ite_username
+      POSTGRES_PASSWORD: qwerqwer123
+      POSTGRES_DB: analyze_db
+    ports:
+      - "5412:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+
+volumes:
+  postgres_data:
