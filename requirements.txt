@@ -2,6 +2,7 @@
 # core
 fastapi[standard]
 pydantic-settings #request and response
+pandas
 
 # database
 sqlalchemy #orm

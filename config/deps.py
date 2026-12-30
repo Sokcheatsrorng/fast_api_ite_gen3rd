@@ -8,7 +8,7 @@ import jwt
 from config.config import settings
 from config.session import get_db
 from model.users import User
-from repositories.user_repositories import get_by_id
+from repositories.user_repositories import get_user_by_id
 
 
 bearer_scheme = HTTPBearer(auto_error=False)
@@ -37,7 +37,7 @@ def get_current_user(
     except (InvalidTokenError, KeyError, TypeError, ValueError):
         raise unauthorized
 
-    user = get_by_id(db, user_id)
+    user = get_user_by_id(db, user_id)
     if user is None or not user.is_active:
         raise unauthorized
     return user
