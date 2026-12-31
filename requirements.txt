@@ -7,10 +7,17 @@ pandas
 # database
 sqlalchemy #orm
 alembic
-psycopg2[binary] #connection with database url
+psycopg[binary] #connection with database url
+psycopg2-binary
 
 # authentication
 pyjwt
 pwdlib[argon2]
 
 uvicorn[standard]
+
+numpy
+scikit-learn
+python-multipart
+openpyxl
+joblib

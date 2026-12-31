@@ -1,5 +1,4 @@
 
-
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 from config.config import settings
@@ -12,7 +11,6 @@ from services.auth_service import authenticate_user, register_user
 from config.exception.errors import EmailAlreadyRegistered
 
 router = APIRouter()
-
 
 def build_tokens(user_id: int) -> TokenResponse:
     return TokenResponse(
@@ -58,6 +56,6 @@ def refresh(data: RefreshRequest, db: Session = Depends(get_db)):
     except (jwt.InvalidTokenError, ValueError):
         raise invalid
 
-    if db.get(User, user_id) is None:  # account was deleted
+    if db.get(User, user_id) is None:  
         raise invalid
     return build_tokens(user_id)
